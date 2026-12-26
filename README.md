@@ -6,9 +6,11 @@
 
 This refutes the readings “almost every signal” and “a dense set of signals” of the conjecture. **It does not contradict success with high probability for ordinary windows**, which the conjecture's authors report in experiments with a constant window. Failure with probability near one is proved only for a family of windows with extreme tap ratios. See [Limits](#limits).
 
-The constructions, the open sets, the family theorem and the probability bounds are also proved in Lean 4 over an arbitrary ordered field. The step to the real numbers is made on paper. [What is and is not proved in Lean](#lean) is listed below.
+The Lean 4 proofs of the constructions, open sets and family theorem work over ordered fields. The growing-dimension trace results require an Archimedean ordered field. The real-number construction and this extra property are proved in Lean. [What is and is not proved in Lean](#lean) is listed below.
 
 [Read the paper](paper.pdf) · [TeX source](paper.tex) · [Lean statements](lean/STliFT/Main.lean) · [Review status](STATUS.md)
+
+The paper's abstract and Section 7 describe the Lean development before the real-number and optimal-value additions. The list below is current.
 
 ## What the examples rule out
 
@@ -38,15 +40,17 @@ python3 check.py && python3 independent.py
 
 ## Lean
 
-With Lean 4.19.0 and no further library, about a minute:
+Run the following command with Lean 4.19.0. All sources are included.
 
 ```sh
 cd lean && sh build.sh
 ```
 
-The script compiles all files, refuses the words for unproved or trusted steps, and prints the axioms of each final statement. They are at most `propext`, `Classical.choice` and `Quot.sound`. The definitions are in [Defs.lean](lean/STliFT/Defs.lean). The final statements are proved or listed in [Main.lean](lean/STliFT/Main.lean).
+The script compiles all files, refuses the words for unproved or trusted steps, and prints the axioms of each final statement. They are at most `propext`, `Classical.choice` and `Quot.sound`. The definitions are in [Defs.lean](lean/STliFT/Defs.lean). See [Main.lean](lean/STliFT/Main.lean), [Real.lean](lean/STliFT/Real.lean) and [Value.lean](lean/STliFT/Value.lean) for the statements.
 
-All statements hold for an arbitrary ordered field `K` and its complex numbers, with a number `ζ` of modulus one in place of exp(−2πi/N). There is no library of real numbers behind them.
+The algebraic statements use an ordered field `K` and its complex numbers. The strict-gap and family results use `ζ` of modulus one in place of exp(−2πi/N). The ties and one direction of the Fourier equivalence require a primitive root. The fixed-size probability result takes a positive sequence tending to zero. The two general trace-fraction results take `Archimedean K`. The bundled Cauchy reals supply an instance with a proof of this property.
+
+For the real field, `value` is the infimum of all feasible traces. Lean proves it equals the trace of any minimizer. Section 4's upper limit is the greatest lower bound of the eventual upper bounds as t decreases to zero. For every η, κ > 0 the growing-dimension theorem gives, at every sufficiently large size, a measurable event of probability greater than 1−κ on which the infimum is nonnegative and strictly below η times the signal energy. The law is still supplied as a hypothesis.
 
 | Paper | Lean |
 |---|---|
@@ -55,16 +59,16 @@ All statements hold for an arbitrary ordered field `K` and its complex numbers, 
 | Section 3, energy 645, trace 627, positive definite, same data | `trace_gap` |
 | Section 3, ball of radius 1/500 with saving 18 | `trace_gap_ball`, `lift_not_minimal` |
 | Section 3, unit taps, two minimizers | `two_minimizers` |
-| Section 4, all admissible sizes and all nonvanishing signals | `family` |
+| Section 4, all admissible sizes and all nonvanishing signals | `family`, `family_limsup` |
 | Section 5, signal and window perturbed together | `family_near` |
 | Section 6, fixed size | `failure_probability` |
-| Section 6, growing dimensions | `trace_fraction_at`, `trace_fraction` |
+| Section 6, growing dimensions | `trace_fraction_at`, `trace_fraction`, `real_trace_fraction`, `value_collapse` |
 
 Not proved in Lean:
 
-* The minimum trace exists, and the sets of signals defined through it are measurable. The Lean statements speak of a positive definite feasible matrix of smaller trace instead.
-* The real numbers are an Archimedean ordered field and exp(−2πi/N) is a primitive root of unity. A Borel probability measure on ℂᴺ is a law in the sense of [Law.lean](lean/STliFT/Law.lean).
-* The lim sup form in Section 4 and the expected energy share in Section 6. Lean has the form with ε and the tail bound.
+* General attainment of the infimum and measurability of the optimal value itself.
+* That exp(−2πi/N) is a primitive root of unity. A Borel probability measure on ℂᴺ is a law in the sense of [Law.lean](lean/STliFT/Law.lean).
+* The expected energy share in Section 6. Lean proves the tail bound directly.
 * Independent identically distributed entries are exchangeable. Balls have positive Lebesgue measure.
 * The remark on rank-one approximations and the numerical example at length 29.
 
@@ -74,6 +78,6 @@ Not proved in Lean:
 
 ## Authorship and review
 
-The author is dIHlHIb. The proofs, the Lean files, the programs and the text were produced with heavy use of AI systems. Independent AI reviews rederived the proofs. No human expert or journal has reviewed the work.
+The author is dIHlHIb. The proofs, the Lean files, the programs and the text were produced with heavy use of AI systems. Independent AI reviews rederived the original proofs. The real-field and optimal-value extensions are AI-assisted. An independent AI reader compared the added Lean statements with the text. No human expert or journal has reviewed the work.
 
 [MIT code and CC BY 4.0 text](LICENSE) · [Citation](CITATION.cff)

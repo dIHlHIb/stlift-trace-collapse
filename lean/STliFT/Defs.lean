@@ -5,8 +5,8 @@ Everything a reader needs in order to read the final statements: ordered fields,
 complex numbers over an ordered field, finite sums, the short-time Fourier transform with a
 zero-padded sliding window, the lifted measurements and the feasible set of the trace program.
 
-All theorems hold for every ordered field `K`. The real numbers are one, and `Cx K` is then
-the field of complex numbers. That is a standard fact and is not proved here.
+The definitions work over any ordered field. The two trace fraction theorems
+also assume the Archimedean property. See Real.lean for the Cauchy real instance.
 -/
 
 namespace STliFT
