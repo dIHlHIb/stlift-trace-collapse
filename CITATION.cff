@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Please cite the research note and accompanying checks."
+title: "Nonuniqueness and strict trace gaps for STliFT at half overlap"
+authors:
+  - name: "dIHlHIb"
+type: software
+version: "1.0.0"
+license:
+  - MIT
+  - CC-BY-4.0
+preferred-citation:
+  type: unpublished
+  title: "Nonuniqueness and strict trace gaps for STliFT at half overlap"
+  authors:
+    - name: "dIHlHIb"
+  year: 2026

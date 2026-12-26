@@ -1,0 +1,252 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,lmodern,geometry,xcolor}
+\geometry{margin=1.02in}
+\definecolor{ocean}{rgb}{.04,.27,.35}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\raggedbottom
+\newcommand{\sectionhead}[1]{\subsection*{\color{ocean}#1}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\X}[1]{X(#1)}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfinfo{/Title (Nonuniqueness and strict trace gaps for STliFT at half overlap) /Author (dIHlHIb)}
+\pagestyle{plain}
+\begin{document}
+{\color{ocean}\LARGE\bfseries Nonuniqueness and strict trace gaps\\for STliFT at half overlap\par}
+\medskip{\large dIHlHIb}\hfill December 2026\par
+\bigskip
+
+\textbf{Abstract.}
+Jaganathan, Eldar and Hassibi [1, Conjecture IV.1] conjecture that the true outer product uniquely minimizes the noiseless STliFT trace program for \emph{most} nonvanishing signals. They do not define \emph{most}. Generic identifiability among vectors is known [1, Theorem III.1]. Sun and Smith [2] reported low recovery rates in numerical tests at large hops. We give exact counterexamples to almost-everywhere and dense-open guarantees for the trace program. We do not contradict the success with high probability that [1] reports in experiments with a constant window.
+
+Using the known residue scaling [4], we obtain a window with taps 1 and 2 that admits strictly smaller trace with all frequencies and six zero-padded frames on an open set of nonvanishing signals in $\C^{21}$. Unit taps give distinct minimizers on another such set. Both sets contain signals with every magnitude in $[1,12]$. At fixed sizes specified below, including length 29, a family of positive windows makes each fixed nonvanishing signal fail strictly for all sufficiently small parameters. The same family drives failure probability to one for any fixed law giving such signals full mass. With growing sizes and exchangeable nonvanishing entries, the windows can be chosen so that optimal trace divided by signal energy tends to zero in probability.
+
+The constructions, the open sets, the theorem on the family and the probability bounds are also proved in Lean 4 over an arbitrary ordered field. The step to the real numbers is made on paper: that they are such a field with the required roots of unity is a standard fact not checked in Lean. Existence and measurability of the optimal trace are also proved on paper only (Section 7).
+
+\sectionhead{1. Measurements and objective}
+Nonvanishing means that every entry is nonzero. Vector norms are Euclidean. Conjecture IV.1 assumes nonzero window taps, $2L\le W\le N/2$ and $4L\le M\le N$, with hop $L$, width $W$ and $M$ frequencies per frame. Take integers $L\ge1$, $T\ge4$, $W=2L$, $N=TL+1$ and $M=N$. Write $w_r(i)=w[rL-i]$ with zero extension. There are $\lceil(N+W-1)/L\rceil=T+2$ frames, $0\le r\le T+1$. For Hermitian $Y$ put
+\[
+ A_{r,d}(Y)=\sum_{0\le i<N-d}w_r(i)\overline{w_r(i+d)}Y_{i,i+d},
+ \qquad 0\le d<W.
+\]
+The lifted datum at bin $m$ is
+$A_{r,0}(Y)+2\operatorname{Re}\sum_{d=1}^{W-1}e^{2\pi\mathrm{i}md/N}A_{r,d}(Y)$.
+At the true lift $\X{x}=xx^*$ this gives the squared STFT magnitude $|\sum_{i=0}^{N-1}w_r(i)x_i e^{-2\pi\mathrm{i}mi/N}|^2$. Bins $1,\ldots,N$ include DC at $N$. Since $N\ge2W$, signed lags have distinct residues. Fourier inversion identifies (4) of [1] with
+\[
+ p_w(x)=\min\{\tr Y:Y\succeq0,\ A(Y)=A(\X{x})\}.
+\]
+The minimum exists by compactness of the nonempty feasible set with $\tr Y\le\|x\|^2$. We call $p_w(x)<\|x\|^2$ a \emph{strict failure}. Matching data and strict improvements survive deleting frequencies, including reduction to $M=4L$.
+
+Put $B_0=\{0\}$ and $B_r=\{(r-1)L+j:1\le j\le L\}$ for $1\le r\le T$. For $1\le r\le T$, frame $r$ uses $B_{r-1}$ as old and $B_r$ as new with weights $b_j=w[2L-j]$ and $a_j=w[L-j]$, respectively. Index zero has local position $L$. Frame zero uses it alone as new. The last frame uses only $B_T$ as old.
+
+\newpage
+\sectionhead{2. An explicit trace gap at length 21}
+Set $L=5$, $T=4$, $t=1/10$. Begin with a unit window and a sparse vector $u$. Place the five amplitudes
+\[
+t^2,\qquad t,\qquad 1,\qquad t,\qquad t^2
+\]
+at indices $0,4,8,12,16$ respectively. Each block has one pulse. The four two-block frames have just one nonzero positive lag, namely 4. Its values are $t^3,t,t,t^3$ in order.
+
+Build a real block diagonal matrix $D$. Its singleton entry is $t^4$. In each full block spread the pulse energy equally over the five diagonal entries. Allow only the symmetric off-diagonal pair joining the first and last indices of each full block, with values in block order
+\[
+t^3,\qquad t-t^3,\qquad t^3,\qquad 0.
+\]
+Each frame adds the available within-block lags. Their sums give the four desired values, and the final block alone has zero positive lags. The diagonal sums match as well. Thus $A(D)=A(uu^*)$. The corner magnitudes are smaller than their block diagonals. Each corner splits two eigenvalues by $\pm$ its magnitude about the common diagonal. The minimum over all blocks is $t^4/5=1/50000$.
+
+For every complex $z$ with $\|z-u\|<10^{-6}$ the matrix
+\[
+Y(z)=D+zz^*-uu^*
+\]
+is positive definite and matches $zz^*$. Indeed the operator norm of the change to $D$ is bounded by $(2\|u\|+\|z-u\|)\|z-u\|<1/50000$. Here $\|u\|^2=1+2t^2+2t^4$. For example replace every zero of $u$ by $10^{-9}$, giving displacement $4\cdot10^{-9}$. Every index occurs twice, so summing the unit-window zero lags fixes twice the trace, an instance of the fixed-trace observation in [3]. Both $Y(z)$ and $zz^*$ minimize trace. They have different ranks.
+
+\sectionhead{A strict trace gap}
+Use the residue scaling of [4, Proposition III.2]. Let $F$ be diagonal with entry 2 at multiples of 5 and 1 elsewhere. Set $w[0]=w[5]=2$ and all other taps to 1. For this one fixed window take $x=F^{-1}z$ and competitor $F^{-1}Y(z)F^{-1}$. Windowing cancels the scaling in each frame. The true trace minus competitor trace is independent of $z$ and equals
+\[
+\tr(F^{-2}(uu^*-D))=(3/20)(1+2t^2+t^4)=30603/200000.
+\]
+The singleton contributes zero. Each full block puts one fifth of its energy at the downweighted index, where its pulse is absent. The congruence preserves positive definiteness. Intersecting the ball with the nonvanishing vectors and applying the invertible scaling gives a nonempty open set in $\mathbb C^{21}$. The same intersection before scaling gives the unit-window case. Each failure set contains a ball, so it has positive Lebesgue measure and the success set cannot be dense.
+
+\newpage
+\sectionhead{3. A certificate with no small samples}
+The filled example has entries as small as $5\cdot10^{-10}$ after scaling. The following independent certificate avoids that feature. Keep the two windows of Section 2 and let $s=1$ or $2$ denote the tap at 0 and 5. Use $F_{ii}=s$ at multiples of 5 and 1 elsewhere. Define
+\[
+\begin{split}
+z={}&(-9,-4,6,-6,5,-3,3,3,-12,-8,3,\\
+     &\hspace{7pt}-3,5,-5,4,-2,-7,7,1,-10,-5)^{\mathsf T},\\
+x={}&F^{-1}z,\qquad Y=F^{-1}(\X{z}+H)F^{-1}.
+\end{split}
+\]
+Here $H$ is real symmetric. Row $d$ below lists its upper diagonal $(H_{i,i+d})_{i=0}^{20-d}$, starting at $d=0$.
+{\footnotesize
+\begin{verbatim}
+  0   5  -3  -5  -1   4   4   6 -23   2  11   3  -5  -5   0   7  14  -8  14 -22   2
+-18   3   8   6   1   3  -4  10 -27   0   5   4   7   6  -1 -16  18  -6   0 -12
+ 18  -6  -8  -4  -4   0   6   7   9  -4  -4  -5  -6  -3  13   1 -14  21  -7
+-13   8   5   3  -3  -7   3  -9 -15   9   3   5   4 -12  -6   9 -14  14
+  6  -6  -2   4  13 -10   1   1  17 -10  -4  -5   9  10  -5  -9   0
+  0   1  -6 -15  15   5   5  -4 -15  10   4   2 -10   3  13  -8
+ 10   4  15 -12  -7  -3  -3   4  10 -11   5   8  -1 -15   8
+  5 -12   7   5   6   4   3  -3   0  -5  -5  -5  14  -9
+-25   0   0  -7  -8  -4  -2   2 -35  16  -3  -7   7
+-33   0   6   9   7   2   0   4  19  -3   8   0
+ 14  -2  -8  -8  -4   0   9  -6  13 -18   8
+-10   4   7   5   1  -7  -4   1 -33  -9
+ 15  -4  -6  -2  13   5  -5   8 -22
+-14   5   3 -14  -9   2   8   1
+  8  -5  11  10  -3  -8   7
+ -2  -3 -10   4  14  -3
+-23   8  -3 -17   8
+ 17  -1  15 -10
+  5  -9  10
+-26  -4
+-14
+\end{verbatim}
+}
+\textbf{Exact checks.} The main diagonal sums to zero, with sum 24 at multiples of 5. Thus $\|x\|^2-\tr Y=24(1-s^{-2})$, giving 0 or 18 respectively. To check data, sum each listed diagonal over $i$ with both $i,i+d$ in $[5r-9,5r]\cap[0,20]$. Each sum is zero for $0\le r\le5$. Scaling cancels just as in Section 2.
+
+For both choices $A'=8Y-I$ is positive definite. To check this, as in \texttt{independent.py}, start at $C_0=I$ and compute for $k=1,\ldots,21$
+\[
+ e_k=\tr(A'C_{k-1})/k,\qquad C_k=e_k I-A'C_{k-1}.
+\]
+All $e_k$ are positive integers. By Newton's identities these are the coefficients of degrees 1 through 21 in $\det(I+uA')$. A negative eigenvalue would give a positive root, and a zero eigenvalue would drop the degree.
+
+Every $|x_i|$ lies in $[1,12]$, and $\|x\|^2$ is 741 or 645. For $\|h\|<1/500$ add $\X{x+h}-\X{x}$ to $Y$. The change has operator norm below $(56+1/500)/500<1/8$. This keeps positive definiteness, data equality for $x+h$, and the exact saving throughout a ball of nonvanishing complex signals.
+\newpage
+\sectionhead{4. Windows with vanishing success probability}
+Let $S\subseteq\{1,\ldots,L\}$ have all differences from $1-L$ to $L-1$ and omit at least three indices. Such sets are shifted restricted difference bases [5]. The endpoints $1,L$ belong to $S$. Choose distinct omissions $P,Q$. In each full block retain positions $S\cup\{P,Q\}$ and also retain index zero globally. Call the retained set $J$ and write $E_J(x)=\sum_{i\in J}|x_i|^2$. A third omission makes $J$ proper. For example $L=7$, $S=\{1,2,5,7\}$ (the shifted four-point basis in [5]), $P=3$ and $Q=4$ work for every $T\ge4$.
+
+\textbf{Theorem.} For $0<t<1$ use the following weights, identical in all blocks.
+\[
+(a_j,b_j)=
+\begin{cases}
+(t^2,t^6)&j\in S,\\
+(1,t^{20})&j=P,\\
+(t^{20},t^5)&j=Q,\\
+(t^{20},t^{20})&\text{otherwise}.
+\end{cases}
+\]
+For every fixed complex $x$ with all entries nonzero,
+\[
+\limsup_{t\downarrow0}p_{w(t)}(x)\le E_J(x)<\|x\|^2.
+\]
+More precisely, for each $\varepsilon>0$ and all sufficiently small $t>0$ there is a positive definite feasible matrix of trace below $E_J(x)+\varepsilon$. The threshold may depend on $x$ and $\varepsilon$.
+
+\textbf{Proof.} Here $F$ denotes the set consisting of zero, all copies of $P$, and the last copy of $Q$. Start on $J$ with the restricted outer product. Delete the off-diagonal entries between distinct indices of $F$. Add a constant $c$ to all diagonals on $G=J\setminus F$. The principal block on $F$ is positive diagonal. Its Schur complement is
+\[
+cI-(|F|-1)x_Gx_G^*,
+\]
+which is positive definite for $c>(|F|-1)\|x_G\|^2$.
+
+Pad this matrix with identity outside $J$, with zero cross entries. Call the result $B$. With $x_J$ also padded by zeros, put
+\[
+ Y_0=(1-\theta)\X{x_J}+\theta B,\qquad
+ \tr Y_0=E_J(x)+\theta(c|G|+N-|J|).
+\]
+Choose $0<\theta<1$ so this trace is below $E_J(x)+\varepsilon/2$. Fix $\theta$ before varying $t$. Then $Y_0$ is positive definite. It retains all true diagonals on $F$ and all true off-diagonal entries in $J$ except possibly between two indices in $F$.
+
+We correct $A(\X{x}-Y_0)$ by a matrix tending to zero. The estimates below hold with $x,L,T,Y_0$ fixed. Each change at a positive lag includes the conjugate change at the opposite lag. Distinct nonnegative lags can be corrected independently.
+
+\newpage
+\sectionhead{5. Solving the frame equations}
+\textbf{Diagonals.} Frame zero is exact. Change only the $P$ diagonals and the last $Q$ diagonal. In rows 1 through $T$ the right side is $O(t^4)$, since new $P$ is exact and every other weight is at most $t^2$. In the final row it is $O(t^{12})$ since old $Q$ is exact there.
+
+Write $p_r$ for the changes at $P$, $p_0=0$, $q$ for the change at the last $Q$ and $h_r$ for the zero-lag residuals. Dividing the final row by $t^{10}$ gives
+\[
+\begin{aligned}
+ p_r+t^{40}p_{r-1} &= h_r &&(1\le r<T),\\
+ p_T+t^{40}p_{T-1}+t^{40}q &= h_T,\\
+ t^{30}p_T+q &= h_{T+1}/t^{10}.
+\end{aligned}
+\]
+After forward substitution the last two rows have determinant $1-t^{70}>0$ in the remaining variables. The scaled system tends to the identity with right side tending to zero. All changes are $O(t^2)$.
+
+\textbf{Positive lags.} The original residuals are $O(t^{20})$ apart from frame 1 at lag $P$, which is $O(t^6)$. An index outside $J$ has weight $t^{20}$. Two distinct members of $F$ in a frame include a weight $t^{20}$ unless the pair is zero and the first $P$. Lag $L$ in frame 1 is exact since it uses only zero and the first block's last position.
+
+For each $1\le d<L$ use a pair in $S$ at distance $d$ in the first block to correct frame 1 and such a pair in the last block to correct the last frame. The coefficients are $t^4$ and $t^{12}$, respectively. Changes are $O(t^2)$ and $O(t^8)$. They affect only one further row each, contributing $O(t^{14})$ at frame 2 and $O(t^{12})$ at frame $T$.
+
+For every remaining row $2\le r\le T$ and $1\le d<2L$, choose $i,j\in S$ with $j-i=d-L$. The entry between old $i$ and new $j$ appears only here with coefficient $t^8$. The residual is $O(t^{12})$, so this final correction is $O(t^4)$. All other boundary lags vanish by support.
+
+There are finitely many changes at fixed size, so their sum tends to zero in operator norm and trace. For small enough $t$ the corrected matrix stays positive definite with trace below $E_J(x)+\varepsilon$. This proves the theorem.
+
+\sectionhead{Perturbations of both inputs}
+For nonvanishing $x$, take $\varepsilon=(\|x\|^2-E_J(x))/2$ and fix any sufficiently small positive $t$. Freeze the positive definite feasible competitor and correct the residual after small changes of both signal and window. First solve frame zero with the singleton diagonal and frame 1 at lag $L$ with entry $(0,L)$. Their coefficients are $|w[0]|^2$ and $w[L]\overline{w[0]}$. Recompute the other residuals and use the same pivots as above. All solves are continuous since the scalar coefficients stay nonzero and the diagonal system remains invertible, also for complex perturbations using the conjugates in Section 1. At the original inputs all changes vanish. Thus positive definiteness and the strict gap persist in a neighborhood of the pair.
+
+\newpage
+\sectionhead{6. Probability of failure}
+\textbf{At fixed size.} Fix any admissible $L,T,S,P,Q$ from Section 4. For every Borel probability law giving nonvanishing signals mass one,
+\[
+ \Pr\{p_{w(t)}(x)<\|x\|^2\}\longrightarrow 1\qquad (t\downarrow0).
+\]
+Indeed the indicator tends to one almost surely, so bounded convergence applies along every sequence tending to zero.
+
+For measurability at fixed $w$, restrict to $\|x\|\le n$, $Y\succeq0$, $\tr Y\le n^2$, with the data equalities. These conditions define a compact set of pairs. Add $\tr Y\le f(x)$ for any continuous $f$ and project onto $x$. Taking the union of these compact projections over positive integers $n$ gives $\{p_w\le f\}$ by attainment. Strict comparisons use $f-1/k$ for positive integers $k$. Failure of unique optimality of $\X{x}$ is also measurable. Take $f(x)=\|x\|^2$, add $\|Y-\X{x}\|_{\rm F}\ge 1/k$ before projection and take the union over $n,k$.
+
+\textbf{Growing dimensions.} Fix $T\ge4$. For integers $m\ge3$ take
+\[
+ L=m^2+1,\qquad S=\{1,\ldots,m\}\cup\{1+jm:1\le j\le m\}.
+\]
+Subtracting the first interval from $1+jm$ gives $(j-1)m+1,\ldots,jm$. There are $(m-1)^2\ge4$ omissions. Choose any two for $P,Q$. Then $|J|=1+T(2m+2)$ and $|J|/N\to0$.
+
+At each size let the entries be exchangeable and nonvanishing almost surely. This includes iid entries with no atom at zero. For $R=E_J(x)/\|x\|^2$ we have $\mathbb E R=|J|/N$ by symmetry of the bounded energy shares, which sum to one. No moment bound is needed. Define ratios as zero at the zero signal.
+
+By Section 4 and bounded convergence at this size, choose a deterministic $0<t_m<1/m$ so the probability of $p_{w(t_m)}(x)/\|x\|^2>R+1/m$ is below $1/m$. For any $\eta>1/m$, a union bound and Markov's inequality give
+\[
+ \Pr\!\left\{\frac{p_{w(t_m)}(x)}{\|x\|^2}>\eta\right\}
+ \le \frac1m+\frac{|J|}{N(\eta-1/m)}.
+\]
+For every fixed $\eta>0$ the right side tends to zero. The choice of $t_m$ can depend on the laws.
+
+\sectionhead{Limits}
+Conjecture IV.1 gives no numerical threshold for \emph{most}. At each size in Section 4 there is no positive lower bound on success probability uniform over allowed windows for any one fixed law as above. The family itself is law-independent. Its tap ratio $t^{-20}$ diverges. We give no typical failure rate for a prescribed well-conditioned window or for averages over windows.
+
+In the experiments of [1, Section V] the signals have length 32 with independent complex Gaussian entries and the window is constant. Success with very high probability is reported there for $2L\le W\le N/2$. Our results do not reproduce or contradict this. For a fixed window they give failure sets of positive measure, which can be small. For a constant window they give a tie, not a strict gap.
+
+For an optimizer $Y$, the closest matrix of the form $\alpha vv^*$ in Frobenius norm at fixed unit $v$ has $\alpha=v^*Yv\le\tr Y$, by expanding the square. Thus in a strict failure even a best rank-one PSD approximation cannot equal $\X{x}$. We make no claim about subsequent rescaling, other methods or noise.
+\newpage
+\sectionhead{7. What is proved in Lean}
+The directory \texttt{lean} contains a development for Lean 4.19.0 without further libraries. The command \texttt{sh build.sh} checks it in about a minute. It uses no axioms besides the three standard ones of Lean (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). There is no library of real numbers behind it. All statements hold for an arbitrary ordered field $K$ and its complex numbers $K[\mathrm i]$, with a number $\zeta$ of modulus one in place of $e^{-2\pi\mathrm i/N}$. Matching data means equal intensities in every frame and at the frequencies $1,\ldots,M$ for any $M$.
+
+\textbf{Proved in Lean.}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item Section 1: for a primitive $N$-th root of unity $\zeta$ and $2W\le N+1$, the intensities of a Hermitian matrix at all $N$ frequencies and its sums $A_{r,d}$ determine each other. The lift $xx^*$ is feasible with trace $\|x\|^2$.
+\item Section 2: the gap $30603/200000$ for all $\|z-u\|<10^{-6}$, the two minimizers for unit taps, and the filled example.
+\item Section 3: energy 645, trace 627, positive definiteness, matching data, the bounds on $|x_i|$, the ball of radius $1/500$ with saving 18, and the two minimizers for unit taps. Positive definiteness is proved there from an integer factorization with a diagonally dominant remainder, not from the $e_k$.
+\item Section 4: the theorem for all admissible $L,T,S,P,Q$ and all nonvanishing $x$, in the form with $\varepsilon$.
+\item Section 5: a strictly smaller trace for all pairs near $(x,w(t))$, complex windows included.
+\item Section 6: failure probability tending to one at fixed size, the bound for the trace fraction at each size, and its limit for growing dimensions. A law is there a probability measure on a $\sigma$-algebra containing the open sets. The event is that some positive definite feasible matrix has trace below the stated bound. The growing case assumes that $K$ is Archimedean.
+\end{itemize}
+
+\textbf{Not proved in Lean.}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item The minimum $p_w(x)$ exists, and the sets $\{p_w\le f\}$ and the set where unique optimality fails are measurable.
+\item The form with $\limsup$ in Section 4 and the expectation $\mathbb ER=|J|/N$ in Section 6. Lean proves the form with $\varepsilon$ and the tail bound directly.
+\item The real numbers form an Archimedean ordered field, and $e^{-2\pi\mathrm i/N}$ is a primitive $N$-th root of unity in its complex numbers. A Borel probability measure on $\C^N$ is a law in the sense above.
+\item Independent identically distributed entries are exchangeable, and open balls have positive Lebesgue measure.
+\item The remark on rank-one approximations. The numerical example at length 29 is checked by \texttt{check.py} only.
+\end{itemize}
+In the Lean statements $p_w(x)<c$ is replaced by the existence of a positive definite feasible matrix of trace below $c$, which implies it.
+
+\newpage
+\sectionhead{8. Prior work and reproduction}
+\textbf{What was known.} Sun and Smith [2] studied the lift and reported thresholded numerical results. In [1], preprint v1 asked for unique feasibility at full frequencies (Conjecture V.1). From v2 onward the question concerns unique optimality and allows fewer frequencies. Theorem III.1 of [1] gives generic vector identifiability up to phase in our full-frequency setting. Their Theorem IV.1 uses initial samples, and Theorem IV.2 uses unit hop. Neither extra hypothesis is imposed in our examples.
+
+Tomography distinguishes uniqueness among pure states from uniqueness among all states [6,7]. The fixed-trace observation [3], the reciprocal scaling of signal and window [4], and restricted difference bases [5] are also known. The Fourier interpretation of the constraints has been used for periodic signals [8]. In the zero-padded setting here the task is to construct a positive definite competitor for the \emph{same fixed window} as the signal, controlling the trace while matching all frames including both ends.
+
+\textbf{Exact tests.} Run \texttt{python3 check.py} and \texttt{python3 independent.py} with Python 3.9 or later. The first compares every weighted lag and uses fraction-free leading minors. It checks the two filled examples of Section 2. It also takes $L=7$, $T=4$, $S=\{1,2,5,7\}$, $P=3$, $Q=4$, $t=1/1000$ and $x$ all ones in Section 4. With $c=N|F|+1$ and $\theta=1/(10Nc)$ the saving lies strictly between 3.9 and 4.
+
+The second checks Section 3 by integer arithmetic, including the $e_k$. In each frame multiply both Fourier expressions by the ninth power of the variable to clear negative powers. The resulting polynomials have degree at most 18, so equality at 19 distinct integers suffices. All savings refer to specific competitors and need not be optimal.
+
+\sectionhead{References}
+{\small\setlength{\parskip}{3pt}
+[1] K. Jaganathan, Y. C. Eldar and B. Hassibi. STFT Phase Retrieval: Uniqueness Guarantees and Recovery Algorithms. IEEE Journal of Selected Topics in Signal Processing 10 (2016), 770--781, p.~773. arXiv:1508.02820v3, p.~4.\par
+[2] D. L. Sun and J. O. Smith III. Estimating a Signal from a Magnitude Spectrogram via Convex Optimization. arXiv:1209.2076, Eq.~(8) and Table 1.\par
+[3] I. Waldspurger, A. d'Aspremont and S. Mallat. Phase Recovery, MaxCut and Complex Semidefinite Programming. arXiv:1206.0102, p.~10.\par
+[4] T. Bendory, D. Edidin and Y. C. Eldar. Blind Phaseless Short-Time Fourier Transform Recovery. arXiv:1808.07414, Proposition III.2.\par
+[5] P. Erd\H{o}s and I. S. G\'al. On the representation of $1,2,\ldots,N$ by differences. Indagationes Mathematicae 10 (1948).\par
+[6] C. Carmeli, T. Heinosaari, J. Schultz and A. Toigo. Tasks and premises in quantum state determination. arXiv:1308.5502, Theorem 1 and Example 2.\par
+[7] C. H. Baldwin, I. H. Deutsch and A. Kalev. Strictly-complete measurements for bounded-rank quantum-state tomography. arXiv:1605.02109, Definitions 1--2.\par
+[8] T. Bendory, Y. C. Eldar and N. Boumal. Non-Convex Phase Retrieval from STFT Measurements. arXiv:1607.08218, Sec.~II.\par}
+\smallskip
+{\small\textbf{Authorship and review.} dIHlHIb. The proofs, the Lean files, the programs and the text were produced with heavy use of AI systems. Independent AI reviews rederived the proofs. No human expert or journal has reviewed this work. Section 7 states which parts are formally verified.\par}
+\end{document}
