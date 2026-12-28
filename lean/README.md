@@ -1,6 +1,6 @@
 # Checking STliFT
 
-Author dIHlHIb. AI-assisted work without human review.
+Author dIHlHIb. AI-generated work without human review.
 
 Run `sh build.sh` here with Lean 4.19.0 on PATH. The script uses one process at a time and prints axiom queries for the original and added results. All dependencies are included. The RelRoots arithmetic modules, including a powers and list excerpt, are from the same author's MIT-licensed reliability-roots-high-connectivity package.
 

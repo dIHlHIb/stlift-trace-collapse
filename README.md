@@ -10,8 +10,6 @@ The Lean 4 proofs of the constructions, open sets and family theorem work over o
 
 [Read the paper](paper.pdf) · [TeX source](paper.tex) · [Lean statements](lean/STliFT/Main.lean) · [Review status](STATUS.md)
 
-The paper's abstract and Section 7 describe the Lean development before the real-number and optimal-value additions. The list below is current.
-
 ## What the examples rule out
 
 * For the two-weight window, Section 3 gives a signal with energy 645 and a feasible matrix of trace 627. Every sample magnitude of the signal lies between 1 and 12. The same saving holds throughout a complex Euclidean ball of radius 1/500. For unit taps a corresponding ball gives a tie. Success can therefore be neither almost everywhere nor dense for these windows.
@@ -78,6 +76,6 @@ Not proved in Lean:
 
 ## Authorship and review
 
-The author is dIHlHIb. The proofs, the Lean files, the programs and the text were produced with heavy use of AI systems. Independent AI reviews rederived the original proofs. The real-field and optimal-value extensions are AI-assisted. An independent AI reader compared the added Lean statements with the text. No human expert or journal has reviewed the work.
+The author is dIHlHIb. AI systems wrote the proofs, Lean files, programs and text. Independent AI reviews rederived the original proofs. The real-field and optimal-value extensions are AI-assisted. An independent AI reader compared the added Lean statements with the text. No human or journal has reviewed the work.
 
 [MIT code and CC BY 4.0 text](LICENSE) · [Citation](CITATION.cff)

@@ -23,7 +23,7 @@ In the general Section 6 statements the event is that some positive definite fea
 
 ### Real optimal value
 
-The verification discussion in the paper predates these additions. [Real.lean](lean/STliFT/Real.lean) proves the Archimedean hypothesis for the bundled Cauchy reals and fixes the two omitted ruler positions at m+2 and m+3 for every m ≥ 3. The window parameter may depend on the laws.
+[Real.lean](lean/STliFT/Real.lean) proves the Archimedean hypothesis for the bundled Cauchy reals and fixes the two omitted ruler positions at m+2 and m+3 for every m ≥ 3. The window parameter may depend on the laws.
 
 [Infimum.lean](lean/STliFT/Infimum.lean) constructs an infimum by approximating the lower cut with a Cauchy sequence. [Value.lean](lean/STliFT/Value.lean) proves nonnegativity of all feasible traces and defines the real optimal value. For any threshold c, `value_lt` equates a strict bound by c with existence of a feasible trace strictly below c. The value equals the trace of any minimizer.
 

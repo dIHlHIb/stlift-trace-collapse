@@ -8,9 +8,13 @@
 \newcommand{\tr}{\operatorname{tr}}
 \newcommand{\C}{\mathbb C}
 \newcommand{\X}[1]{X(#1)}
+\ifdefined\pdfinfo
 \pdfinfoomitdate=1
 \pdftrailerid{}
 \pdfinfo{/Title (Nonuniqueness and strict trace gaps for STliFT at half overlap) /Author (dIHlHIb)}
+\else\ifdefined\XeTeXversion
+\AtBeginDocument{\special{pdf:docinfo <</Title (Nonuniqueness and strict trace gaps for STliFT at half overlap) /Author (dIHlHIb)>>}}
+\fi\fi
 \pagestyle{plain}
 \begin{document}
 {\color{ocean}\LARGE\bfseries Nonuniqueness and strict trace gaps\\for STliFT at half overlap\par}
@@ -22,7 +26,7 @@ Jaganathan, Eldar and Hassibi [1, Conjecture IV.1] conjecture that the true oute
 
 Using the known residue scaling [4], we obtain a window with taps 1 and 2 that admits strictly smaller trace with all frequencies and six zero-padded frames on an open set of nonvanishing signals in $\C^{21}$. Unit taps give distinct minimizers on another such set. Both sets contain signals with every magnitude in $[1,12]$. At fixed sizes specified below, including length 29, a family of positive windows makes each fixed nonvanishing signal fail strictly for all sufficiently small parameters. The same family drives failure probability to one for any fixed law giving such signals full mass. With growing sizes and exchangeable nonvanishing entries, the windows can be chosen so that optimal trace divided by signal energy tends to zero in probability.
 
-The constructions, the open sets, the theorem on the family and the probability bounds are also proved in Lean 4 over an arbitrary ordered field. The step to the real numbers is made on paper: that they are such a field with the required roots of unity is a standard fact not checked in Lean. Existence and measurability of the optimal trace are also proved on paper only (Section 7).
+Lean 4 checks the constructions, open sets, family theorem and fixed-size probability limit over ordered fields. The trace-fraction bounds for growing dimensions require an Archimedean field. For the bundled Cauchy reals, Lean also proves this property and the limsup bound for the infimum of feasible traces. Attainment and measurability remain paper arguments (Section 7).
 
 \sectionhead{1. Measurements and objective}
 Nonvanishing means that every entry is nonzero. Vector norms are Euclidean. Conjecture IV.1 assumes nonzero window taps, $2L\le W\le N/2$ and $4L\le M\le N$, with hop $L$, width $W$ and $M$ frequencies per frame. Take integers $L\ge1$, $T\ge4$, $W=2L$, $N=TL+1$ and $M=N$. Write $w_r(i)=w[rL-i]$ with zero extension. There are $\lceil(N+W-1)/L\rceil=T+2$ frames, $0\le r\le T+1$. For Hermitian $Y$ put
@@ -205,27 +209,27 @@ In the experiments of [1, Section V] the signals have length 32 with independent
 For an optimizer $Y$, the closest matrix of the form $\alpha vv^*$ in Frobenius norm at fixed unit $v$ has $\alpha=v^*Yv\le\tr Y$, by expanding the square. Thus in a strict failure even a best rank-one PSD approximation cannot equal $\X{x}$. We make no claim about subsequent rescaling, other methods or noise.
 \newpage
 \sectionhead{7. What is proved in Lean}
-The directory \texttt{lean} contains a development for Lean 4.19.0 without further libraries. The command \texttt{sh build.sh} checks it in about a minute. It uses no axioms besides the three standard ones of Lean (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). There is no library of real numbers behind it. All statements hold for an arbitrary ordered field $K$ and its complex numbers $K[\mathrm i]$, with a number $\zeta$ of modulus one in place of $e^{-2\pi\mathrm i/N}$. Matching data means equal intensities in every frame and at the frequencies $1,\ldots,M$ for any $M$.
+The directory \texttt{lean} contains a development for Lean 4.19.0 without further libraries. The command \texttt{sh build.sh} checks it in about a minute. It uses no axioms besides the three standard ones of Lean (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}). The general statements use an ordered field $K$ and its complex numbers $K[\mathrm i]$, with a number $\zeta$ of modulus one in place of $e^{-2\pi\mathrm i/N}$. Matching data means equal intensities in every frame and at the frequencies $1,\ldots,M$ for any $M$.
 
 \textbf{Proved in Lean.}
 \begin{itemize}\setlength{\itemsep}{1pt}
 \item Section 1: for a primitive $N$-th root of unity $\zeta$ and $2W\le N+1$, the intensities of a Hermitian matrix at all $N$ frequencies and its sums $A_{r,d}$ determine each other. The lift $xx^*$ is feasible with trace $\|x\|^2$.
 \item Section 2: the gap $30603/200000$ for all $\|z-u\|<10^{-6}$, the two minimizers for unit taps, and the filled example.
 \item Section 3: energy 645, trace 627, positive definiteness, matching data, the bounds on $|x_i|$, the ball of radius $1/500$ with saving 18, and the two minimizers for unit taps. Positive definiteness is proved there from an integer factorization with a diagonally dominant remainder, not from the $e_k$.
-\item Section 4: the theorem for all admissible $L,T,S,P,Q$ and all nonvanishing $x$, in the form with $\varepsilon$.
+\item Section 4: the theorem for all admissible $L,T,S,P,Q$ and all nonvanishing $x$, in the form with $\varepsilon$. For the bundled Cauchy reals Lean also proves the ordered field laws, the Archimedean property and the $\limsup$ bound for the infimum of feasible traces.
 \item Section 5: a strictly smaller trace for all pairs near $(x,w(t))$, complex windows included.
-\item Section 6: failure probability tending to one at fixed size, the bound for the trace fraction at each size, and its limit for growing dimensions. A law is there a probability measure on a $\sigma$-algebra containing the open sets. The event is that some positive definite feasible matrix has trace below the stated bound. The growing case assumes that $K$ is Archimedean.
+\item Section 6: failure probability tending to one at fixed size, the bound for the trace fraction at each size, and its limit for growing dimensions. A law is there a probability measure on a $\sigma$-algebra containing the open sets. The event is that some positive definite feasible matrix has trace below the stated bound. Both trace-fraction results assume that $K$ is Archimedean. For the Cauchy reals the growing case also bounds the infimum on measurable events of probability tending to one.
 \end{itemize}
 
 \textbf{Not proved in Lean.}
 \begin{itemize}\setlength{\itemsep}{1pt}
 \item The minimum $p_w(x)$ exists, and the sets $\{p_w\le f\}$ and the set where unique optimality fails are measurable.
-\item The form with $\limsup$ in Section 4 and the expectation $\mathbb ER=|J|/N$ in Section 6. Lean proves the form with $\varepsilon$ and the tail bound directly.
-\item The real numbers form an Archimedean ordered field, and $e^{-2\pi\mathrm i/N}$ is a primitive $N$-th root of unity in its complex numbers. A Borel probability measure on $\C^N$ is a law in the sense above.
+\item The expectation $\mathbb ER=|J|/N$ in Section 6. Lean proves the tail bound directly.
+\item The number $e^{-2\pi\mathrm i/N}$ is a primitive $N$-th root of unity. A Borel probability measure on $\C^N$ is a law in the sense above.
 \item Independent identically distributed entries are exchangeable, and open balls have positive Lebesgue measure.
 \item The remark on rank-one approximations. The numerical example at length 29 is checked by \texttt{check.py} only.
 \end{itemize}
-In the Lean statements $p_w(x)<c$ is replaced by the existence of a positive definite feasible matrix of trace below $c$, which implies it.
+In the Lean statements over a general ordered field, $p_w(x)<c$ is replaced by the existence of a positive definite feasible matrix of trace below $c$, which implies it. The statements for the Cauchy reals use the infimum of the feasible traces.
 
 \newpage
 \sectionhead{8. Prior work and reproduction}
